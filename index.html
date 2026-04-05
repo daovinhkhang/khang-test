@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khang Test | Hash Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <p class="eyebrow">k-lab / khang-test</p>
+      <h1>Hash Algorithm Visual Demo</h1>
+      <p class="lede">Watch how each character changes the running hash, then compare the final result with SHA-256 for reference.</p>
+    </header>
+
+    <main class="grid">
+      <section class="panel control-panel">
+        <label for="messageInput">Input string</label>
+        <textarea id="messageInput" rows="4" spellcheck="false">OpenFang Hash Demo</textarea>
+
+        <div class="sample-row">
+          <button class="sample-chip" data-sample="OpenFang Hash Demo">Default</button>
+          <button class="sample-chip" data-sample="hello world">hello world</button>
+          <button class="sample-chip" data-sample="khang-test">khang-test</button>
+        </div>
+
+        <div class="control-actions">
+          <button id="runBtn" class="primary">Visualize Hash</button>
+          <button id="mutateBtn" class="secondary">Mutate Last Character</button>
+        </div>
+
+        <div class="metric-strip">
+          <article class="metric">
+            <span>Characters</span>
+            <strong id="charCount">0</strong>
+          </article>
+          <article class="metric">
+            <span>DJB2 Hash</span>
+            <strong id="hashHex">0x00000000</strong>
+          </article>
+          <article class="metric">
+            <span>SHA-256</span>
+            <strong id="shaPreview">-</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Bit Pattern</h2>
+          <p>Green bits are <code>1</code>, dark bits are <code>0</code>.</p>
+        </div>
+        <div id="bitGrid" class="bit-grid"></div>
+      </section>
+
+      <section class="panel wide">
+        <div class="panel-head">
+          <h2>Step-by-Step Hashing</h2>
+          <p>The demo uses the educational DJB2 pattern: <code>hash = hash * 33 + charCode</code>.</p>
+        </div>
+        <div id="steps" class="steps"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Avalanche Check</h2>
+          <p>Small input changes should create a very different output.</p>
+        </div>
+        <div id="avalanche" class="avalanche"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>How To Read It</h2>
+        </div>
+        <ul class="notes">
+          <li>Each character is converted into a numeric code.</li>
+          <li>The running hash changes after every character.</li>
+          <li>Even a tiny input mutation creates many changed bits.</li>
+          <li>SHA-256 is shown for comparison with a real cryptographic hash.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
